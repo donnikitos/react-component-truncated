@@ -1,0 +1,11 @@
+{
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		"noEmit": false,
+		"declaration": true,
+		"emitDeclarationOnly": true,
+		"rootDir": "src/components/Truncated",
+		"outDir": "dist"
+	},
+	"include": ["src/components/Truncated", "src/declarations.d.ts"]
+}

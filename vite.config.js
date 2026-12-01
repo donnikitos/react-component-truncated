@@ -1,28 +1,27 @@
 import { defineConfig } from 'vite';
-import path from 'path';
+import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
+import { libInjectCss } from 'vite-plugin-lib-inject-css';
 
 export default defineConfig({
-	plugins: [react()],
+	plugins: [react(), libInjectCss()],
 	build: {
-		cssCodeSplit: true,
 		lib: {
-			entry: path.resolve(
-				__dirname,
-				'src/components/Truncated/index.tsx',
+			entry: fileURLToPath(
+				new URL(
+					'./src/components/Truncated/index.tsx',
+					import.meta.url,
+				),
 			),
-			formats: ['umd'],
-			name: 'react-component-truncated',
-			fileName: 'index',
+			formats: ['es', 'cjs'],
+			fileName: (format) => (format === 'es' ? 'index.js' : 'index.cjs'),
 		},
 		minify: false,
 		rollupOptions: {
-			external: ['react', 'react-dom'],
+			external: (id) => /^react(?:\/|$)/.test(id),
 			output: {
-				globals: {
-					'react': 'react',
-					'react-dom': 'react-dom',
-				},
+				exports: 'named',
+				assetFileNames: 'style[extname]',
 			},
 		},
 	},

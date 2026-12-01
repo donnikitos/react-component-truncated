@@ -5,19 +5,35 @@
 	"files": [
 		"dist"
 	],
-	"main": "./dist/index.umd.js",
+	"type": "module",
+	"main": "./dist/index.cjs",
+	"module": "./dist/index.js",
 	"types": "./dist/index.d.ts",
+	"sideEffects": [
+		"**/*.css"
+	],
 	"exports": {
-		".": "./dist/index.umd.js"
+		".": {
+			"import": {
+				"types": "./dist/index.d.ts",
+				"default": "./dist/index.js"
+			},
+			"require": {
+				"types": "./dist/index.d.cts",
+				"default": "./dist/index.cjs"
+			}
+		},
+		"./style.css": "./dist/style.css"
 	},
 	"packageManager": "bun@1.4.2",
 	"scripts": {
-		"format:check": "prettier --check .",
 		"start": "vite",
-		"build": "vite build && tsc --emitDeclarationOnly",
+		"build": "vite build && tsc -p tsconfig.build.json && node -e \"require('node:fs').copyFileSync('dist/index.d.ts', 'dist/index.d.cts')\"",
+		"typecheck": "tsc --noEmit",
+		"format:check": "prettier --check .",
 		"preview": "vite preview",
 		"clean": "rm -rf dist",
-		"prepack": "npm run clean && npm run build"
+		"prepack": "npm run typecheck && npm run build"
 	},
 	"repository": {
 		"type": "git",
@@ -29,7 +45,6 @@
 		"react-component",
 		"stylistic",
 		"component",
-		"crypto",
 		"crypto",
 		"addresses",
 		"address",
@@ -45,19 +60,17 @@
 	},
 	"homepage": "https://github.com/donnikitos/react-component-truncated#readme",
 	"peerDependencies": {
-		"react": "^16.8.0",
-		"react-dom": "^16.8.0"
+		"react": "^18.0.0 || ^19.0.0"
 	},
 	"devDependencies": {
-		"@types/react": "^17.0.39",
-		"@types/react-dom": "^17.0.11",
-		"@vitejs/plugin-react": "^1.2.0",
-		"postcss": "^8.4.6",
+		"@types/react": "^19.3.3",
+		"@types/react-dom": "^19.3.0",
+		"@vitejs/plugin-react": "^6.3.0",
 		"prettier": "^3.10.1",
-		"react": "^17.0.2",
-		"react-dom": "^17.0.2",
-		"sass": "^1.49.7",
-		"typescript": "^4.5.5",
-		"vite": "^2.7.13"
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"typescript": "^7.0.2",
+		"vite": "^8.4.0",
+		"vite-plugin-lib-inject-css": "^2.2.2"
 	}
 }
