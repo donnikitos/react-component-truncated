@@ -5,7 +5,7 @@ export type TruncatedProps = Omit<
 	HTMLAttributes<HTMLDivElement>,
 	'children'
 > & {
-	children: string;
+	children: string | number | (string | number)[];
 	trailingChars?: number | 'middle';
 };
 
@@ -15,19 +15,20 @@ function Truncated({
 	className = '',
 	...props
 }: TruncatedProps) {
+	const text = Array.isArray(children) ? children.join('') : String(children);
 	const count =
 		trailingChars === 'middle'
-			? Math.floor(children.length / 2)
+			? Math.floor(text.length / 2)
 			: Math.min(
-					children.length,
+					text.length,
 					Math.max(0, Math.trunc(trailingChars) || 0),
 				);
-	const split = children.length - count;
+	const split = text.length - count;
 
 	return (
 		<div {...props} className={`${styles.root} ${className}`}>
-			<span>{children.slice(0, split)}</span>
-			<span>{children.slice(split)}</span>
+			<span>{text.slice(0, split)}</span>
+			<span>{text.slice(split)}</span>
 		</div>
 	);
 }

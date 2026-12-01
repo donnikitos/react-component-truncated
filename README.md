@@ -36,7 +36,8 @@ ESM, CommonJS, and TypeScript declarations are included.
 
 ## Usage
 
-Pass a string as children and constrain the width. By default, the last four
+Pass a string, number, or array of strings and numbers as children and constrain
+the width. By default, the last four
 characters stay visible.
 
 ```tsx
@@ -59,13 +60,13 @@ Illustrative display (the exact cutoff depends on font and available width):
 
 ## Props
 
-| Prop                 | Type                                   | Default  | Description                                                                                                         |
-| -------------------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------- |
-| `children`           | `string`                               | Required | The full text to display and copy.                                                                                  |
-| `trailingChars`      | `number \| 'middle'`                   | `4`      | Number of ending characters to keep visible. Use `'middle'` to preserve the second half, or `0` for end truncation. |
-| `className`          | `string`                               | `''`     | Additional class on the outer div.                                                                                  |
-| `style`              | `React.CSSProperties`                  | —        | Inline styles, such as a width constraint.                                                                          |
-| Other div attributes | `React.HTMLAttributes<HTMLDivElement>` | —        | Forwarded to the outer div, including `title`, `id`, `aria-*`, and event handlers.                                  |
+| Prop                 | Type                                       | Default  | Description                                                                                                         |
+| -------------------- | ------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------- |
+| `children`           | `string \| number \| (string \| number)[]` | Required | The value to display and copy. Arrays join without added separators.                                                |
+| `trailingChars`      | `number \| 'middle'`                       | `4`      | Number of ending characters to keep visible. Use `'middle'` to preserve the second half, or `0` for end truncation. |
+| `className`          | `string`                                   | `''`     | Additional class on the outer div.                                                                                  |
+| `style`              | `React.CSSProperties`                      | —        | Inline styles, such as a width constraint.                                                                          |
+| Other div attributes | `React.HTMLAttributes<HTMLDivElement>`     | —        | Forwarded to the outer div, including `title`, `id`, `aria-*`, and event handlers.                                  |
 
 You can import the props type:
 
@@ -133,7 +134,30 @@ precision loss.
 000123456…567890
 ```
 
-For an existing numeric value, pass `String(value)` as children.
+For an existing numeric value, pass it directly as children:
+
+```tsx
+<Truncated style={{ width: 100 }}>{123456789012}</Truncated>
+```
+
+```text
+12345…9012
+```
+
+### Combine text and numbers
+
+Array items join into one string without added separators before truncation.
+Include any spaces or punctuation you need in the array.
+
+```tsx
+<Truncated trailingChars={6} style={{ width: 140 }}>
+	{['invoice-', 2026, '-', '004281']}
+</Truncated>
+```
+
+```text
+invoice-…004281
+```
 
 ### Preserve the second half
 
@@ -192,7 +216,9 @@ Narrower: annual-report….pdf
   reduce `trailingChars` if you need to fit a smaller space.
 - Negative counts become `0`, fractions round down, and counts longer than the
   string preserve the entire value. `NaN` becomes `0`.
-- Children must be a single string, not a number, nested element, or array.
+- Children accept strings, numbers, and flat arrays of strings and numbers.
+  React elements and nested arrays are not supported. Numbers use JavaScript's
+  string conversion without locale formatting.
 - Counts use JavaScript string length (UTF-16 code units). An emoji or combined
   character can span multiple units.
 

@@ -33,6 +33,14 @@ test('ESM and CommonJS preserve truncation and forwarded attributes', () => {
 			['abcde', NaN, ['abcde', '']],
 			['abcde', Infinity, ['', 'abcde']],
 			['', 4, ['', '']],
+			[123456789, undefined, ['12345', '6789']],
+			[0, undefined, ['', '0']],
+			[-123.45, 2, ['-123.', '45']],
+			[12345, 'middle', ['123', '45']],
+			[['invoice-', 2026, '-', '004281'], 6, ['invoice-2026-', '004281']],
+			[['ab', 123], 'middle', ['ab1', '23']],
+			[[0, 'abc', 0], 0, ['0abc0', '']],
+			[[], undefined, ['', '']],
 		]) {
 			const html = renderToStaticMarkup(
 				createElement(Component, {
