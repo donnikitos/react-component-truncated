@@ -60,14 +60,14 @@ Illustrative display (the exact cutoff depends on font and available width):
 
 ## Props
 
-| Prop                     | Type                                       | Default  | Description                                                                                                         |
-| ------------------------ | ------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------- |
-| `children`               | `string \| number \| (string \| number)[]` | Required | The value to display and copy. Arrays join without added separators.                                                |
-| `trailingChars`          | `number \| 'middle'`                       | `4`      | Number of ending characters to keep visible. Use `'middle'` to preserve the second half, or `0` for end truncation. |
-| `as`                     | HTML tag name                              | `'div'`  | Outer element to render, such as `'span'`, `'a'`, or `'button'`.                                                    |
-| `className`              | `string`                                   | `''`     | Additional class on the outer element.                                                                              |
-| `style`                  | `React.CSSProperties`                      | —        | Inline styles, such as a width constraint.                                                                          |
-| Other element attributes | Inferred from `as`                         | —        | Forwarded to the outer element, including `title`, `id`, `aria-*`, and event handlers.                              |
+| Prop                     | Type                                       | Default  | Description                                                                                                                   |
+| ------------------------ | ------------------------------------------ | -------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `children`               | `string \| number \| (string \| number)[]` | Required | The value to display and copy. Arrays join without added separators.                                                          |
+| `trailingChars`          | `number \| 'middle' \| 'end'`              | `4`      | Number of ending characters to keep visible. Use `'middle'` to preserve the second half, or `0` / `'end'` for end truncation. |
+| `as`                     | HTML tag name                              | `'div'`  | Outer element to render, such as `'span'`, `'a'`, or `'button'`.                                                              |
+| `className`              | `string`                                   | `''`     | Additional class on the outer element.                                                                                        |
+| `style`                  | `React.CSSProperties`                      | —        | Inline styles, such as a width constraint.                                                                                    |
+| Other element attributes | Inferred from `as`                         | —        | Forwarded to the outer element, including `title`, `id`, `aria-*`, and event handlers.                                        |
 
 You can import the props type:
 
@@ -210,8 +210,11 @@ not guarantee equal visible widths on either side of the ellipsis.
 
 ### Ordinary end truncation
 
+Use `trailingChars="end"` or `trailingChars={0}` for the same behavior:
+no preserved suffix, with an ellipsis at the end when space is limited.
+
 ```tsx
-<Truncated trailingChars={0} style={{ width: 200 }}>
+<Truncated trailingChars="end" style={{ width: 200 }}>
 	A long description that only needs its beginning visible
 </Truncated>
 ```

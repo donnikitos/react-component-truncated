@@ -2,6 +2,8 @@ import Truncated, { type TruncatedProps } from '../src/components/Truncated';
 import type { TruncatedElement } from '../src/components/Truncated';
 
 <Truncated>{123456789}</Truncated>;
+<Truncated trailingChars="end">report.pdf</Truncated>;
+<Truncated trailingChars={0}>report.pdf</Truncated>;
 <Truncated as="span">{['invoice-', 2026]}</Truncated>;
 <Truncated as="a" href="/report.pdf">
 	report.pdf

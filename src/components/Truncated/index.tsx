@@ -38,7 +38,7 @@ export type TruncatedProps<T extends TruncatedElement = 'div'> = Omit<
 > & {
 	as?: T;
 	children: string | number | (string | number)[];
-	trailingChars?: number | 'middle';
+	trailingChars?: number | 'middle' | 'end';
 };
 
 function Truncated<T extends TruncatedElement = 'div'>({
@@ -54,7 +54,12 @@ function Truncated<T extends TruncatedElement = 'div'>({
 			? Math.floor(text.length / 2)
 			: Math.min(
 					text.length,
-					Math.max(0, Math.trunc(trailingChars) || 0),
+					Math.max(
+						0,
+						Math.trunc(
+							trailingChars === 'end' ? 0 : trailingChars,
+						) || 0,
+					),
 				);
 	const split = text.length - count;
 
