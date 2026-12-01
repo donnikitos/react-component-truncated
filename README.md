@@ -1,8 +1,8 @@
 # React Component - `<Truncated />`
 
-![npm](https://img.shields.io/npm/dt/react-component-truncated?style=for-the-badge)
+[![npm](https://img.shields.io/npm/dt/react-component-truncated?style=for-the-badge)](https://www.npmjs.com/package/react-component-truncated)
 ![npm bundle size](https://img.shields.io/bundlephobia/minzip/react-component-truncated?style=for-the-badge)
-![GitHub issues](https://img.shields.io/github/issues/donnikitos/react-component-truncated?style=for-the-badge)
+[![GitHub issues](https://img.shields.io/github/issues/donnikitos/react-component-truncated?style=for-the-badge)](https://github.com/donnikitos/react-component-truncated/issues)
 
 Truncate long text with an ellipsis while keeping its ending visible.
 Select and copy the full value, including the text you cannot see.
