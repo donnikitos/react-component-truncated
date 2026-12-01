@@ -1,0 +1,17 @@
+.root {
+	display: inline-flex;
+	max-width: 100%;
+	min-width: 0;
+	user-select: all;
+	white-space: nowrap;
+}
+
+.root > span:first-child {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.root > span:last-child {
+	flex-shrink: 0;
+}

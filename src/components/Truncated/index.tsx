@@ -1,5 +1,5 @@
 import type { HTMLAttributes } from 'react';
-import styles from './styles.module.scss';
+import styles from './styles.module.css';
 
 export type TruncatedProps = Omit<
 	HTMLAttributes<HTMLDivElement>,
