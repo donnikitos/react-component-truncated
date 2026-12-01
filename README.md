@@ -27,6 +27,14 @@ yarn add react-component-truncated
 Use just as a normal HTML element, with the to be truncated contents between the tags.
 Accepts all props and attributes of a normal HTMLDivElement.
 
+Use `trailingChars` (default: `4`) to choose how many ending characters stay
+visible. The beginning truncates with an ellipsis when space is limited.
+Set it to `'middle'` to preserve the second half of the text (rounded down
+for odd lengths).
+Set it to `0` for ordinary end truncation. Negative values become `0`,
+fractions are rounded down, and values longer than the text preserve all of it.
+The preserved ending can overflow a container narrower than itself.
+
 ### Example
 
 ```typescript
@@ -37,7 +45,7 @@ function App(props) {
 	return (
 		<>
 			This ETH wallet address needs to be truncated:{' '}
-			<Truncated style={{ width: 210 }}>
+			<Truncated trailingChars={6} style={{ width: 210 }}>
 				0x86F03eBCE80128d1C815b7729AeE4ADE12a77e8A
 			</Truncated>
 		</>
