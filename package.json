@@ -30,6 +30,7 @@
 		"start": "vite",
 		"build": "vite build && tsc -p tsconfig.build.json && node -e \"require('node:fs').copyFileSync('dist/index.d.ts', 'dist/index.d.cts')\"",
 		"typecheck": "tsc --noEmit",
+		"test": "npm run build && node --test",
 		"format:check": "prettier --check .",
 		"preview": "vite preview",
 		"clean": "rm -rf dist",
