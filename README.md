@@ -60,18 +60,21 @@ Illustrative display (the exact cutoff depends on font and available width):
 
 ## Props
 
-| Prop                 | Type                                       | Default  | Description                                                                                                         |
-| -------------------- | ------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------- |
-| `children`           | `string \| number \| (string \| number)[]` | Required | The value to display and copy. Arrays join without added separators.                                                |
-| `trailingChars`      | `number \| 'middle'`                       | `4`      | Number of ending characters to keep visible. Use `'middle'` to preserve the second half, or `0` for end truncation. |
-| `className`          | `string`                                   | `''`     | Additional class on the outer div.                                                                                  |
-| `style`              | `React.CSSProperties`                      | —        | Inline styles, such as a width constraint.                                                                          |
-| Other div attributes | `React.HTMLAttributes<HTMLDivElement>`     | —        | Forwarded to the outer div, including `title`, `id`, `aria-*`, and event handlers.                                  |
+| Prop                     | Type                                       | Default  | Description                                                                                                         |
+| ------------------------ | ------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------- |
+| `children`               | `string \| number \| (string \| number)[]` | Required | The value to display and copy. Arrays join without added separators.                                                |
+| `trailingChars`          | `number \| 'middle'`                       | `4`      | Number of ending characters to keep visible. Use `'middle'` to preserve the second half, or `0` for end truncation. |
+| `as`                     | HTML tag name                              | `'div'`  | Outer element to render, such as `'span'`, `'a'`, or `'button'`.                                                    |
+| `className`              | `string`                                   | `''`     | Additional class on the outer element.                                                                              |
+| `style`                  | `React.CSSProperties`                      | —        | Inline styles, such as a width constraint.                                                                          |
+| Other element attributes | Inferred from `as`                         | —        | Forwarded to the outer element, including `title`, `id`, `aria-*`, and event handlers.                              |
 
 You can import the props type:
 
 ```ts
 import type { TruncatedProps } from 'react-component-truncated';
+
+type LinkProps = TruncatedProps<'a'>;
 ```
 
 ## Examples
@@ -79,6 +82,37 @@ import type { TruncatedProps } from 'react-component-truncated';
 These examples assume you have imported `Truncated` as shown above.
 The previews illustrate the visible text, not exact pixel measurements. Copying
 the component's full text gives you the original value without the ellipsis.
+
+### Choose the HTML element
+
+Use `as` to change the outer element. TypeScript checks attributes against that
+element, so `href` works with `as="a"` and button events use a button target.
+
+```tsx
+<Truncated as="span" style={{ width: 120 }}>
+	{123456789012345}
+</Truncated>
+
+<Truncated as="a" href="/files/report.pdf" style={{ width: 180 }}>
+	annual-financial-report.pdf
+</Truncated>
+```
+
+```text
+Span: 123456…2345
+Link: annual-financial….pdf
+```
+
+The component renders two spans inside the chosen element. The `as` type allows:
+
+`div`, `span`, `p`, `a`, `button`, `label`, `strong`, `em`, `small`, `code`,
+`pre`, `s`, `b`, `i`, `u`, `mark`, `h1`–`h6`, `li`, `td`, `th`, `dt`, `dd`,
+`figcaption`, and `summary`.
+
+TypeScript rejects other tags, including void elements (`input`, `img`, etc.)
+and elements with incompatible content rules (`select`, `table`, `ul`,
+`textarea`, `script`, and `style`). Custom React components are not supported.
+You can import the allowed tag union as `TruncatedElement`.
 
 ### Filenames
 

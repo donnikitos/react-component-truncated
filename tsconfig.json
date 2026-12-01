@@ -11,6 +11,6 @@
 		"lib": ["ES2022", "DOM", "DOM.Iterable"],
 		"skipLibCheck": true
 	},
-	"include": ["src"],
+	"include": ["src", "tests/types.tsx"],
 	"exclude": ["dist", "node_modules"]
 }

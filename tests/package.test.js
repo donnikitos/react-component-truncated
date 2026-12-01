@@ -61,6 +61,33 @@ test('ESM and CommonJS preserve truncation and forwarded attributes', () => {
 	}
 });
 
+test('as selects the outer element and forwards its attributes', () => {
+	for (const Component of [Truncated, CommonJSTruncated]) {
+		for (const [as, props, attribute] of [
+			[undefined, { id: 'value' }, 'id="value"'],
+			['span', { title: 'value' }, 'title="value"'],
+			['a', { href: '/report.pdf' }, 'href="/report.pdf"'],
+			['button', { type: 'button', disabled: true }, 'disabled=""'],
+		]) {
+			const html = renderToStaticMarkup(
+				createElement(Component, {
+					as,
+					...props,
+					children: 'report.pdf',
+					className: 'custom',
+				}),
+			);
+			const tag = as ?? 'div';
+			assert.ok(html.startsWith(`<${tag} `));
+			assert.ok(html.endsWith(`</${tag}>`));
+			assert.ok(html.includes(attribute));
+			assert.match(html, /class="[^"]+ custom"/);
+			assert.ok(html.includes('<span>report</span><span>.pdf</span>'));
+			assert.doesNotMatch(html, / as=/);
+		}
+	}
+});
+
 test('exported stylesheet contains truncation rules', () => {
 	const css = readFileSync(
 		require.resolve('react-component-truncated/style.css'),
