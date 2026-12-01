@@ -1,17 +1,16 @@
 {
 	"compilerOptions": {
-		"baseUrl": ".",
 		"jsx": "react-jsx",
-		// "isolatedModules": true,
-		"declaration": true,
-		"allowSyntheticDefaultImports": true,
+		"strict": true,
+		"noEmit": true,
+		"isolatedModules": true,
 		"esModuleInterop": true,
-		"target": "ESNext",
-		"moduleResolution": "node",
-		"outDir": "dist",
-		"listEmittedFiles": true
-		// "outFile": "dist/index.d.ts"
+		"target": "ES2022",
+		"module": "ESNext",
+		"moduleResolution": "bundler",
+		"lib": ["ES2022", "DOM", "DOM.Iterable"],
+		"skipLibCheck": true
 	},
-	"include": ["src"],
-	"exclude": ["src/index.tsx", "dist", "node_modules"]
+	"include": ["src", "tests/types.tsx"],
+	"exclude": ["dist", "node_modules"]
 }

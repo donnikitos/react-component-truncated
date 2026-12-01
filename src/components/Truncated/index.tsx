@@ -1,56 +1,73 @@
-import { HTMLAttributes, useEffect, useRef, useState } from 'react';
-import styles from './styles.module.scss';
+import { createElement, type ComponentPropsWithoutRef } from 'react';
+import styles from './styles.module.css';
 
-type IProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
-	children: string;
+export type TruncatedElement =
+	| 'div'
+	| 'span'
+	| 'p'
+	| 'a'
+	| 'button'
+	| 'label'
+	| 'strong'
+	| 'em'
+	| 'small'
+	| 'code'
+	| 'pre'
+	| 's'
+	| 'b'
+	| 'i'
+	| 'u'
+	| 'mark'
+	| 'h1'
+	| 'h2'
+	| 'h3'
+	| 'h4'
+	| 'h5'
+	| 'h6'
+	| 'li'
+	| 'td'
+	| 'th'
+	| 'dt'
+	| 'dd'
+	| 'figcaption'
+	| 'summary';
+
+export type TruncatedProps<T extends TruncatedElement = 'div'> = Omit<
+	ComponentPropsWithoutRef<NoInfer<T>>,
+	'children' | 'as'
+> & {
+	as?: T;
+	children: string | number | (string | number)[];
+	trailingChars?: number | 'middle' | 'end';
 };
 
-function Truncated({ children, className, ...props }: IProps) {
-	const content = `${children}`;
-	const middle = Math.round(content.length / 2);
-
-	const [mainRef, setMainRef] = useState<null | HTMLElement>(null);
-	const span1Ref = useRef<null | HTMLElement>(null);
-	const span2Ref = useRef<null | HTMLElement>(null);
-	const [overflowing, setOverflowing] = useState(false);
-
-	useEffect(() => {
-		if (!mainRef) {
-			return;
-		}
-
-		const resizeObserver = new ResizeObserver((entries) => {
-			if (!span1Ref || !span2Ref) {
-				return;
-			}
-
-			entries.forEach(() => {
-				setOverflowing(
-					span1Ref.current.clientWidth <
-						span1Ref.current.scrollWidth ||
-						span2Ref.current.clientWidth <
-							span2Ref.current.scrollWidth,
+function Truncated<T extends TruncatedElement = 'div'>({
+	as,
+	children,
+	trailingChars = 4,
+	className = '',
+	...props
+}: TruncatedProps<T>) {
+	const text = Array.isArray(children) ? children.join('') : String(children);
+	const count =
+		trailingChars === 'middle'
+			? Math.floor(text.length / 2)
+			: Math.min(
+					text.length,
+					Math.max(
+						0,
+						Math.trunc(
+							trailingChars === 'end' ? 0 : trailingChars,
+						) || 0,
+					),
 				);
-			});
-		});
+	const split = text.length - count;
 
-		resizeObserver.observe(mainRef);
-
-		return () => {
-			resizeObserver.disconnect();
-		};
-	}, [mainRef]);
-
-	return (
-		<div
-			{...props}
-			ref={setMainRef}
-			className={`${styles.root} ${className || ''}`}
-		>
-			<span ref={span1Ref}>{content.substring(0, middle)}</span>
-			<span ref={span2Ref}>{content.substring(middle)}</span>
-			{overflowing && <div>...</div>}
-		</div>
+	return createElement(
+		as ?? 'div',
+		{ ...props, className: `${styles.root} ${className}` },
+		<span>{text.slice(0, split)}</span>,
+		<span>{text.slice(split)}</span>,
 	);
 }
 
