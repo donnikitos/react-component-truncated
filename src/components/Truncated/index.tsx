@@ -1,7 +1,10 @@
 import type { HTMLAttributes } from 'react';
 import styles from './styles.module.scss';
 
-export type TruncatedProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
+export type TruncatedProps = Omit<
+	HTMLAttributes<HTMLDivElement>,
+	'children'
+> & {
 	children: string;
 	trailingChars?: number | 'middle';
 };
@@ -18,7 +21,7 @@ function Truncated({
 			: Math.min(
 					children.length,
 					Math.max(0, Math.trunc(trailingChars) || 0),
-			  );
+				);
 	const split = children.length - count;
 
 	return (

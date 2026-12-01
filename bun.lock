@@ -9,7 +9,7 @@
         "@types/react-dom": "^17.0.11",
         "@vitejs/plugin-react": "^1.2.0",
         "postcss": "^8.4.6",
-        "prettier": "^2.5.1",
+        "prettier": "^3.10.1",
         "react": "^17.0.2",
         "react-dom": "^17.0.2",
         "sass": "^1.49.7",
@@ -225,7 +225,7 @@
 
     "postcss": ["postcss@8.4.6", "", { "dependencies": { "nanoid": "^3.2.0", "picocolors": "^1.0.0", "source-map-js": "^1.0.2" } }, "sha512-OovjwIzs9Te46vlEx7+uXB0PLijpwjXGKXjVGGPIGubGpq7uh5Xgf6D6FiJ/SzJMBosHDp6a2hiXOS97iBXcaA=="],
 
-    "prettier": ["prettier@2.5.1", "", { "bin": { "prettier": "bin-prettier.js" } }, "sha512-vBZcPRUR5MZJwoyi3ZoyQlc1rXeEck8KgeC9AwwOn+exuxLxq5toTRDTSaVrXHxelDMHy9zlicw8u66yxoSUFg=="],
+    "prettier": ["prettier@3.10.1", "", { "bin": { "prettier": "bin/prettier.cjs" } }, "sha512-70vp3ZUYoPlFbF9uiTdXHUUCGEIp7d4+6p+8DYbkm2jP7x/3i/paXVF6dopSI3zd/CEitrZN1rc4i85xWmmXlg=="],
 
     "react": ["react@17.0.2", "", { "dependencies": { "loose-envify": "^1.1.0", "object-assign": "^4.1.1" } }, "sha512-gnhPt75i/dq/z3/6q/0asP78D0u592D5L1pd7M8P+dck6Fu/jJeL6iVVK23fptSUZj8Vjf++7wXA8UNclGQcbA=="],
 
