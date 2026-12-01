@@ -3,16 +3,20 @@
 ![npm](https://img.shields.io/npm/dt/react-component-truncated?style=for-the-badge)
 ![npm bundle size](https://img.shields.io/bundlephobia/minzip/react-component-truncated?style=for-the-badge)
 ![GitHub issues](https://img.shields.io/github/issues/donnikitos/react-component-truncated?style=for-the-badge)
-</br>
-</br>
 
-![node-current](https://img.shields.io/node/v/react-component-truncated?color=green&style=for-the-badge)
-![GitHub package.json dependency version (dev dep on branch)](https://img.shields.io/github/package-json/dependency-version/donnikitos/react-component-truncated/dev/typescript/master?color=blue&style=for-the-badge)
+Truncate long text with an ellipsis while keeping its ending visible.
+Select and copy the full value, including the text you cannot see.
 
-A stylistic component to crop long texts, but still show the beginning and the end.
-Pretty useful to display crypto tokens or crypto addresses and hashes.
+## Why use it?
 
-Install with [npm](https://www.npmjs.com/) or [yarn](https://yarnpkg.com/):
+The ending often contains the detail you need to recognize a value:
+
+- **Filenames:** keep file endings like `.pdf`, `.jpeg`, or `.tar.gz` visible
+- **IBANs, account, card numbers:** recognize an account by its last digits
+- **Long numbers and IDs:** distinguish values with similar beginnings
+- **Crypto addresses and hashes:** check both ends without using the full width
+
+## Install
 
 ```bash
 # via npm
@@ -20,61 +24,186 @@ npm install react-component-truncated
 
 # via yarn
 yarn add react-component-truncated
+
+# via bun
+bun add react-component-truncated
 ```
 
 Requires React 18 or 19 and a CSS-aware bundler such as Vite.
 Styles load automatically when you import the component; no separate CSS import
-is needed. ESM, CommonJS, and TypeScript declarations are included.
-
-### Upgrading from 1.x
-
-React 16/17 and the UMD bundle are no longer supported. Use the package import
-instead of referencing `dist/index.umd.js` and build with a CSS-aware bundler.
+is needed.
+ESM, CommonJS, and TypeScript declarations are included.
 
 ## Usage
 
-Use just as a normal HTML element, with the to be truncated contents between the tags.
-Accepts all props and attributes of a normal HTMLDivElement.
+Pass a string as children and constrain the width. By default, the last four
+characters stay visible.
 
-Use `trailingChars` (default: `4`) to choose how many ending characters stay
-visible. The beginning truncates with an ellipsis when space is limited.
-Set it to `'middle'` to preserve the second half of the text (rounded down
-for odd lengths).
-Set it to `0` for ordinary end truncation. Negative values become `0`,
-fractions are rounded down, and values longer than the text preserve all of it.
-The preserved ending can overflow a container narrower than itself.
-
-### Example
-
-```typescript
+```tsx
 import Truncated from 'react-component-truncated';
 
-// use in Component
 function App() {
 	return (
-		<>
-			This ETH wallet address needs to be truncated:{' '}
-			<Truncated trailingChars={6} style={{ width: 210 }}>
-				0x86F03eBCE80128d1C815b7729AeE4ADE12a77e8A
-			</Truncated>
-		</>
+		<Truncated style={{ width: 210 }}>
+			0x86F03eBCE80128d1C815b7729AeE4ADE12a77e8A
+		</Truncated>
 	);
 }
 ```
 
-## Development
+Illustrative display (the exact cutoff depends on font and available width):
 
-Use Node.js 26 (`nvm use`) and Bun 1.4.2.
-
-```bash
-bun install --frozen-lockfile
-bun run start         # demo
-bun run typecheck
-bun run test          # build and package regression checks
-bun run format:check
+```text
+0x86F03eBCE801…7e8A
 ```
 
-`bun run build` emits JavaScript, declarations, and `dist/style.css`.
+## Props
+
+| Prop                 | Type                                   | Default  | Description                                                                                                         |
+| -------------------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------- |
+| `children`           | `string`                               | Required | The full text to display and copy.                                                                                  |
+| `trailingChars`      | `number \| 'middle'`                   | `4`      | Number of ending characters to keep visible. Use `'middle'` to preserve the second half, or `0` for end truncation. |
+| `className`          | `string`                               | `''`     | Additional class on the outer div.                                                                                  |
+| `style`              | `React.CSSProperties`                  | —        | Inline styles, such as a width constraint.                                                                          |
+| Other div attributes | `React.HTMLAttributes<HTMLDivElement>` | —        | Forwarded to the outer div, including `title`, `id`, `aria-*`, and event handlers.                                  |
+
+You can import the props type:
+
+```ts
+import type { TruncatedProps } from 'react-component-truncated';
+```
+
+## Examples
+
+These examples assume you have imported `Truncated` as shown above.
+The previews illustrate the visible text, not exact pixel measurements. Copying
+the component's full text gives you the original value without the ellipsis.
+
+### Filenames
+
+Choose the suffix length, including the dot. Use `4` for `.pdf` or `7` for
+`.tar.gz`; the component does not detect file extensions.
+
+```tsx
+<Truncated trailingChars={4} style={{ maxWidth: 180 }}>
+	quarterly-financial-report-final-revised.pdf
+</Truncated>
+
+<Truncated trailingChars={7} style={{ maxWidth: 180 }}>
+	project-backup-2026-12-01.tar.gz
+</Truncated>
+```
+
+```text
+quarterly-financial….pdf
+project-backup….tar.gz
+```
+
+### IBANs and account numbers
+
+Keep the final four digits visible and use `title` for a native hover tooltip.
+
+```tsx
+const iban = 'DE89370400440532013000';
+
+<Truncated trailingChars={4} title={iban} style={{ width: 160 }}>
+	{iban}
+</Truncated>;
+```
+
+```text
+DE8937040044…3000
+```
+
+`trailingChars` counts spaces too. For a formatted IBAN, include any spaces in
+the suffix length.
+
+### Long numbers and IDs
+
+Pass identifiers as strings to keep leading zeros and avoid JavaScript number
+precision loss.
+
+```tsx
+<Truncated trailingChars={6} style={{ width: 150 }}>
+	{'000123456789012345678901234567890'}
+</Truncated>
+```
+
+```text
+000123456…567890
+```
+
+For an existing numeric value, pass `String(value)` as children.
+
+### Preserve the second half
+
+```tsx
+<Truncated trailingChars="middle" style={{ width: 200 }}>
+	customer-europe-invoice-2026-004281
+</Truncated>
+```
+
+```text
+cust…voice-2026-004281
+```
+
+`'middle'` preserves the last `Math.floor(text.length / 2)` characters. It does
+not guarantee equal visible widths on either side of the ellipsis.
+
+### Ordinary end truncation
+
+```tsx
+<Truncated trailingChars={0} style={{ width: 200 }}>
+	A long description that only needs its beginning visible
+</Truncated>
+```
+
+```text
+A long description that…
+```
+
+### Responsive width and custom styling
+
+Use the available width inside a constrained container. In flex or grid layouts,
+give the containing item `min-width: 0` so it can shrink.
+
+```tsx
+<div style={{ width: '100%', maxWidth: 320, minWidth: 0 }}>
+	<Truncated
+		className="file-name"
+		style={{ width: '100%', fontFamily: 'monospace' }}
+		title="annual-report-finance-approved.pdf"
+	>
+		annual-report-finance-approved.pdf
+	</Truncated>
+</div>
+```
+
+```text
+Wider:    annual-report-finance-approved.pdf
+Narrower: annual-report….pdf
+```
+
+## Behavior and limits
+
+- Text only truncates when it exceeds the available width. Use `width`,
+  `maxWidth`, or a constrained parent.
+- The ending does not shrink. It can overflow a container narrower than itself;
+  reduce `trailingChars` if you need to fit a smaller space.
+- Negative counts become `0`, fractions round down, and counts longer than the
+  string preserve the entire value. `NaN` becomes `0`.
+- Children must be a single string, not a number, nested element, or array.
+- Counts use JavaScript string length (UTF-16 code units). An emoji or combined
+  character can span multiple units.
+
+## Upgrading to v2
+
+Version **2.0.0** requires React 18 or 19 and a CSS-aware bundler such as Vite.
+React 16/17 and the UMD bundle are no longer supported.
+
+Import from `react-component-truncated` instead of referencing
+`dist/index.umd.js`.
+Both ESM and CommonJS bundles include their stylesheet dependency, so you do not need a separate CSS import. Direct Node.js execution requires CSS handling.
 
 ## License
 
