@@ -2,7 +2,7 @@
 
 ![npm](https://img.shields.io/npm/dt/react-component-truncated?style=for-the-badge)
 ![npm bundle size](https://img.shields.io/bundlephobia/minzip/react-component-truncated?style=for-the-badge)
-![GitHub issues](https://img.shields.io/github/issues/donnikitos/react-clickAway?style=for-the-badge)
+![GitHub issues](https://img.shields.io/github/issues/donnikitos/react-component-truncated?style=for-the-badge)
 </br>
 </br>
 
@@ -21,6 +21,15 @@ npm install react-component-truncated
 # via yarn
 yarn add react-component-truncated
 ```
+
+Requires React 18 or 19 and a CSS-aware bundler such as Vite.
+Styles load automatically when you import the component; no separate CSS import
+is needed. ESM, CommonJS, and TypeScript declarations are included.
+
+### Upgrading from 1.x
+
+React 16/17 and the UMD bundle are no longer supported. Use the package import
+instead of referencing `dist/index.umd.js` and build with a CSS-aware bundler.
 
 ## Usage
 
@@ -41,7 +50,7 @@ The preserved ending can overflow a container narrower than itself.
 import Truncated from 'react-component-truncated';
 
 // use in Component
-function App(props) {
+function App() {
 	return (
 		<>
 			This ETH wallet address needs to be truncated:{' '}
@@ -52,6 +61,20 @@ function App(props) {
 	);
 }
 ```
+
+## Development
+
+Use Node.js 26 (`nvm use`) and Bun 1.4.2.
+
+```bash
+bun install --frozen-lockfile
+bun run start         # demo
+bun run typecheck
+bun run test          # build and package regression checks
+bun run format:check
+```
+
+`bun run build` emits JavaScript, declarations, and `dist/style.css`.
 
 ## License
 
